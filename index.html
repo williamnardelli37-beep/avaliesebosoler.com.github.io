@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sebo Só Ler - Edição do Dia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Paleta de cores e tipografia modernas */
+        :root {
+            /* Modo Claro (Light Mode) */
+            --bg-color: #f7f5f2; /* Off-white */
+            --text-color: #333; /* Cinza carvão */
+            --accent-color: #8c5e4f; /* Marrom suave */
+            --header-bg: #fff;
+            --header-text: #222;
+            --card-bg: #fff;
+            --border-color: #e0e0e0;
+            --cta-bg: #f0eae4; /* Cor para a seção de CTA */
+            --btn-text-color: #fff;
+        }
+
+        /* Modo Escuro (Dark Mode) */
+        .dark-mode {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --accent-color: #bfa081;
+            --header-bg: #1e1e1e;
+            --header-text: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --border-color: #333;
+            --cta-bg: #1e1e1e;
+            --btn-text-color: #222;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            padding: 3rem 0 1rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            font-size: 3.8rem;
+            letter-spacing: 0.15rem;
+            line-height: 1;
+        }
+
+        header p {
+            font-family: 'Lato', sans-serif;
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+            font-style: italic;
+            opacity: 0.8;
+            color: #666;
+        }
+
+        .dark-mode header p {
+            color: #ccc;
+        }
+
+        .header-meta {
+            font-family: 'Lato', sans-serif;
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 1rem;
+        }
+        
+        .dark-mode .header-meta {
+            color: #999;
+        }
+
+        .section {
+            background-color: transparent;
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-color);
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            letter-spacing: 0.1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+        
+        .info-card, .form-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: background-color 0.5s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-top: 0;
+            color: var(--text-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card p {
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+        }
+
+        .info-card a {
+            color: var(--accent-color);
+            text-decoration: underline;
+            transition: color 0.3s ease;
+        }
+
+        .info-card a:hover {
+            color: var(--text-color);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Seção de Notícias - Estilo Moderno */
+        .news-section .grid-container {
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .news-article {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .news-article:last-child {
+            border-bottom: none;
+        }
+
+        .news-article h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin: 0 0 0.5rem 0;
+            line-height: 1.2;
+            color: var(--text-color);
+        }
+
+        .news-article p {
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .news-article .date {
+            font-size: 0.85rem;
+            color: #888;
+            font-style: italic;
+        }
+        
+        .dark-mode .news-article .date {
+            color: #999;
+        }
+
+        /* Formulário de Avaliação */
+        .form-section {
+            background-color: var(--card-bg);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-family: 'Lato', sans-serif;
+        }
+        
+        .form-group p {
+            margin: 0;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Lato', sans-serif;
+            color: var(--text-color);
+            background-color: transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        
+        .form-group input[type="checkbox"],
+        .form-group input[type="radio"] {
+            width: auto;
+            margin-right: 0.5rem;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: var(--btn-text-color);
+            padding: 15px 25px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .btn-submit:hover {
+            background-color: #6c4e40;
+        }
+
+        .dark-mode .btn-submit:hover {
+            background-color: #bfa081;
+            color: #222;
+        }
+
+        /* Star Rating */
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+        .star-rating input[type="radio"] {
+            display: none;
+        }
+        .star-rating label {
+            font-size: 2rem;
+            color: var(--border-color);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .star-rating input[type="radio"]:checked ~ label,
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            color: var(--accent-color);
+        }
+
+        /* Nova seção de chamada para ação (CTA) */
+        .call-to-action {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            background-color: var(--cta-bg);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            margin-top: 3rem;
+            transition: background-color 0.5s ease;
+        }
+
+        .call-to-action h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        .call-to-action p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            color: var(--text-color);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #6c4e40;
+        }
+        
+        .dark-mode .cta-button:hover {
+            background-color: #bfa081;
+            color: #222;
+        }
+
+        footer {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 0;
+            border-top: 1px solid var(--border-color);
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        
+        /* Dark Mode Toggle Switch */
+        .theme-switch-wrapper {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            color: var(--text-color);
+            gap: 10px;
+        }
+        
+        .theme-switch-wrapper span {
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 34px;
+            position: relative;
+            width: 60px;
+        }
+        
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: #ccc;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 4px;
+            content: "";
+            height: 26px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 26px;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent-color);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.8rem;
+            }
+            .news-section .grid-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="theme-switch-wrapper">
+                <span>Alternar Modo Escuro</span>
+                <label class="theme-switch" for="checkbox">
+                    <input type="checkbox" id="checkbox" />
+                    <div class="slider round"></div>
+                </label>
+            </div>
+            <div class="header-meta" id="current-date"></div>
+            <h1>Sebo Só Ler</h1>
+            <p>Onde as histórias ganham novas páginas.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="section">
+            <h2 class="section-title">Quem Somos</h2>
+            <p style="text-align: justify;">O Sebo Só Ler, uma verdadeira joia cultural em Caxias do Sul, dedica-se a manter viva a tradição da leitura e da música. Com um acervo que abrange desde raridades literárias até os mais recentes lançamentos em quadrinhos, passando por LPs, CDs e DVDs, somos um ponto de encontro para amantes da cultura. Nossa missão vai além da simples transação; buscamos ser um elo entre gerações de leitores e colecionadores, oferecendo um espaço onde cada item conta uma história e espera por um novo capítulo. Nossa equipe, apaixonada e conhecedora, está sempre pronta para auxiliar na busca por um tesouro específico ou na descoberta de uma nova paixão.</p>
+        </div>
+
+        <div class="section news-section">
+            <h2 class="section-title">Últimas Notícias da Loja</h2>
+            <div class="grid-container">
+                <div class="news-column">
+                    <article class="news-article">
+                        <h3>Sebo Só Ler Reinaugura em Novo Endereço na Sinimbu 2178!</h3>
+                        <p>Prepare-se para uma experiência ainda mais completa! Nossa loja da Rua Sinimbu, 2150, foi realocada para um novo e maior espaço no 2178. Teremos um acervo expandido e um ambiente mais moderno para você explorar. Acompanhe nossas redes sociais para mais detalhes da inauguração!</p>
+                        <p class="date">Publicado em 02 de Setembro de 2025</p>
+                    </article>
+                    <article class="news-article">
+                        <h3>Iniciativa de Incentivo à Leitura: Livros Gratuitos para Formar Novos Leitores!</h3>
+                        <p>Para formar novos leitores, nosso sebo está doando diversos livros de nosso acervo. Venha nos visitar e leve um livro gratuito para casa. A cultura deve ser acessível a todos.</p>
+                        <p class="date">Publicado em 02 de Setembro de 2025</p>
+                    </article>
+                </div>
+                <div class="news-column">
+                    <article class="news-article">
+                        <h3>Novos Títulos Chegaram! Aumentamos Nosso Acervo Literário</h3>
+                        <p>Recebemos uma grande variedade de livros para renovar nossas prateleiras. De ficção a não-ficção, dos clássicos aos mais modernos, temos algo para cada tipo de leitor. Venha conferir as novidades!</p>
+                        <p class="date">Publicado em 02 de Setembro de 2025</p>
+                    </article>
+                    <article class="news-article">
+                        <h3>Caça ao Tesouro Literário: Livros Grátis Espalhados pela Cidade</h3>
+                        <p>Participe de nossa iniciativa! Estamos deixando livros embalados para presente em locais públicos de Caxias do Sul. Se encontrar um, ele é seu! Tire uma foto e nos marque nas redes sociais. A leitura pode estar em todo lugar.</p>
+                        <p class="date">Publicado em 02 de Setembro de 2025</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Nossos Serviços</h2>
+            <p style="text-align: justify;">No Sebo Só Ler, vamos além do tradicional. Nosso compromisso é oferecer uma experiência completa aos nossos clientes, valorizando a cultura e o conhecimento em todas as suas formas. Conheça nossos serviços:</p>
+            <ul>
+                <li>**Compra, Venda e Troca:** Traga seus livros, LPs, CDs e HQs em bom estado para avaliação. Oferecemos as melhores condições para expandir e renovar seu acervo.</li>
+                <li>**Atendimento Personalizado:** Nossa equipe é composta por verdadeiros apaixonados por histórias. Conte com nossa expertise para encontrar aquele título raro ou para receber recomendações que se alinham aos seus interesses.</li>
+                <li>**Avaliação de Acervo:** Para colecionadores e bibliotecas, oferecemos um serviço especializado de avaliação de acervos, garantindo a justa valorização de seus bens culturais.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Onde Nos Encontrar</h2>
+            <div class="grid-container">
+                <div class="info-card">
+                    <h3>Loja Sinimbu</h3>
+                    <p><a href="https://maps.google.com/?cid=1238250308050692534&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" target="_blank" rel="noopener noreferrer">Rua Sinimbu, 2178 - Centro</a></p>
+                    <p>Telefone: (54) 3217-4380</p>
+                    <p><strong>Horário:</strong><br>Segunda a Sexta: 9h às 18:30h<br>Sábado: 9h às 17h</p>
+                </div>
+                <div class="info-card">
+                    <h3>Loja Júlio de Castilhos</h3>
+                    <p><a href="https://maps.google.com/?cid=12055742909352748262&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" target="_blank" rel="noopener noreferrer">Av. Júlio de Castilhos, 1392 - Centro</a></p>
+                    <p>Telefone: (54) 3225-5877</p>
+                    <p><strong>Horário:</strong><br>Segunda a Sexta: 9h às 18h<br>Sábado: 9h às 17h</p>
+                </div>
+                <div class="info-card">
+                    <h3>Siga-nos!</h3>
+                    <p><strong>Instagram:</strong> <a href="https://www.instagram.com/sebosolercaxias/" target="_blank" rel="noopener noreferrer">@sebosolercaxias</a></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section form-section">
+            <h2 class="section-title">Avalie Nossa Loja</h2>
+            <p style="text-align: center;">Sua opinião nos ajuda a melhorar! Preencha o formulário abaixo para enviar sua avaliação diretamente para o nosso WhatsApp.</p>
+            <form id="avaliador-form">
+                <div class="form-group">
+                    <label for="nameInput">Seu Nome (opcional):</label>
+                    <input type="text" id="nameInput" placeholder="Ex: João Silva">
+                </div>
+                <div class="form-group">
+                    <label for="storeNameSelect">Qual loja você visitou?</label>
+                    <select id="storeNameSelect" required>
+                        <option value="">— Selecione uma loja —</option>
+                        <option value="Loja Sinimbu">Loja Sinimbu</option>
+                        <option value="Loja Julio de Castilhos">Loja Júlio de Castilhos</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Sua avaliação (1-5 estrelas):</label>
+                    <div class="star-rating">
+                        <input type="radio" id="star5" name="rating" value="5" /><label for="star5" title="5 estrelas">★</label>
+                        <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="4 estrelas">★</label>
+                        <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="3 estrelas">★</label>
+                        <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="2 estrelas">★</label>
+                        <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="1 estrela">★</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="opinionTextInput">Sua opinião geral:</label>
+                    <textarea id="opinionTextInput" placeholder="Sua opinião nos ajuda a melhorar!" required></textarea>
+                </div>
+                <button id="saveOpinionBtn" type="submit" class="btn-submit">Enviar Avaliação via WhatsApp</button>
+            </form>
+        </div>
+    </main>
+
+    <div class="call-to-action">
+        <div class="container">
+            <h2>Gostou do nosso site?</h2>
+            <p>Transforme sua ideia em realidade. Crie seu próprio site profissional e comece sua presença digital hoje mesmo com a **M&A**.</p>
+            <a href="https://williamnardelli37-beep.github.io/mealojavenda.github.io/" class="cta-button" target="_blank" rel="noopener noreferrer">
+                Criar Meu Site Agora!
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Sebo Só Ler. Todos os direitos reservados. Publicado em Caxias do Sul, RS.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateElement = document.getElementById('current-date');
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date();
+            dateElement.textContent = today.toLocaleDateString('pt-BR', options);
+
+            // Código para o modo escuro
+            const themeToggle = document.getElementById('checkbox');
+            const body = document.body;
+
+            // Checa a preferência do usuário salva no localStorage
+            if (localStorage.getItem('theme') === 'dark') {
+                body.classList.add('dark-mode');
+                themeToggle.checked = true;
+            }
+
+            // Adiciona um listener para o botão de toggle
+            themeToggle.addEventListener('change', () => {
+                if (themeToggle.checked) {
+                    body.classList.add('dark-mode');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    body.classList.remove('dark-mode');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        });
+
+        // Script da avaliação por WhatsApp
+        const nameInput = document.getElementById('nameInput');
+        const storeNameSelect = document.getElementById('storeNameSelect');
+        const opinionTextInput = document.getElementById('opinionTextInput');
+        const saveOpinionBtn = document.getElementById('saveOpinionBtn');
+        const whatsappNumber = '5554993243670';
+
+        saveOpinionBtn.addEventListener('click', (event) => {
+            event.preventDefault();
+
+            const name = nameInput.value.trim();
+            const storeName = storeNameSelect.value;
+            const opinionText = opinionTextInput.value.trim();
+            const selectedRating = document.querySelector('input[name="rating"]:checked');
+            const starRating = selectedRating ? parseInt(selectedRating.value) : null;
+
+            if (!storeName || !opinionText || !starRating) {
+                alert("Por favor, preença a loja, a sua avaliação e a opinião geral.");
+                return;
+            }
+
+            const message = `🌟 Nova Avaliação de Loja 🌟\n\n` +
+                `👤 Avaliador: ${name || 'Anônimo'}\n` +
+                `📍 Loja Avaliada: ${storeName}\n` +
+                `⭐ Avaliação: ${starRating} de 5 estrelas\n` +
+                `📝 Opinião: ${opinionText}\n\n` +
+                `🗓️ Data: ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR')}`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
